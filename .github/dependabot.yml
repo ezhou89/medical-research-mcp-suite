@@ -1,0 +1,17 @@
+# Dependabot backstop: security updates only.
+# open-pull-requests-limit: 0 stops routine version-update PRs. Security-update
+# PRs are not affected by this limit (GitHub caps them separately at 10) and
+# only open when Dependabot security updates are turned on in repo settings.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
